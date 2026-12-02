@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "bundle:android": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output dist/index.android.bundle --assets-dest dist/assets",
-    "validate": "npm run lint && npm run typecheck && npm test"
+    "validate": "npm run lint && npm run typecheck && npm test",
+    "postinstall": "node scripts/align-toolchain-exports.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
@@ -55,6 +56,12 @@
     },
     "@typescript-eslint/typescript-estree@7.18.0": {
       "minimatch": "11.0.10"
+    },
+    "metro@0.81.5": {
+      "image-size": "2.0.3"
+    },
+    "@react-navigation/core@6.4.17": {
+      "query-string": "9.5.1"
     }
   }
 }
