@@ -44,6 +44,17 @@
     "typescript": "5.0.4"
   },
   "engines": {
-    "node": ">=18"
+    "node": "20 || >=22"
+  },
+  "overrides": {
+    "@react-native-community/cli-platform-android@15.0.0": {
+      "fast-xml-parser": "5.12.1"
+    },
+    "@react-native-community/cli-platform-apple@15.0.0": {
+      "fast-xml-parser": "5.12.1"
+    },
+    "@typescript-eslint/typescript-estree@7.18.0": {
+      "minimatch": "11.0.10"
+    }
   }
 }
