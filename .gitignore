@@ -7,3 +7,8 @@ ios/Pods/
 dist/
 coverage/
 .env
+
+# environment files
+.env
+.env.*
+!.env.example
