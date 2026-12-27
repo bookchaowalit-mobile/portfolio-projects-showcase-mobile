@@ -11,7 +11,9 @@ export default function ExploreScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.total}>{total}</Text>
-      <Text style={styles.caption}>live projects in {counts.length} categories</Text>
+      <Text style={styles.caption}>
+        live projects in {counts.length} categories
+      </Text>
       {counts.map(c => (
         <View
           key={c.id}
@@ -32,11 +34,22 @@ export default function ExploreScreen() {
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: '#f5f5f7'},
   content: {padding: 20},
-  total: {fontSize: 48, fontWeight: '800', color: '#6200ee', textAlign: 'center'},
+  total: {
+    fontSize: 48,
+    fontWeight: '800',
+    color: '#6200ee',
+    textAlign: 'center',
+  },
   caption: {color: '#666', textAlign: 'center', marginBottom: 24},
   row: {flexDirection: 'row', alignItems: 'center', marginBottom: 12},
   label: {width: 110, color: '#333'},
-  barBg: {flex: 1, height: 10, backgroundColor: '#e6e6ea', borderRadius: 5, overflow: 'hidden'},
+  barBg: {
+    flex: 1,
+    height: 10,
+    backgroundColor: '#e6e6ea',
+    borderRadius: 5,
+    overflow: 'hidden',
+  },
   bar: {height: 10, backgroundColor: '#6200ee', borderRadius: 5},
   value: {width: 32, textAlign: 'right', color: '#333'},
 });

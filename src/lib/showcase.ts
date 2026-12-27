@@ -24,13 +24,15 @@ export function flatten(
  * or other non-Latin query into "", which matched every project.
  */
 function normalize(text: string): string {
-  return text
-    .normalize('NFKD')
-    // Only Latin combining diacritics: Thai vowel/tone marks are letters' parts.
-    .replace(/[\u0300-\u036f]+/g, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
-    .trim();
+  return (
+    text
+      .normalize('NFKD')
+      // Only Latin combining diacritics: Thai vowel/tone marks are letters' parts.
+      .replace(/[\u0300-\u036f]+/g, '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+      .trim()
+  );
 }
 
 /**

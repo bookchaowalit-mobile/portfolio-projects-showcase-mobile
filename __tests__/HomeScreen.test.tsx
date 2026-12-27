@@ -7,7 +7,11 @@ import ExploreScreen from '../src/screens/ExploreScreen';
 type Tree = ReactTestRenderer.ReactTestRenderer;
 
 const flat = (children: unknown): string =>
-  Array.isArray(children) ? children.map(flat).join('') : typeof children === 'string' || typeof children === 'number' ? String(children) : '';
+  Array.isArray(children)
+    ? children.map(flat).join('')
+    : typeof children === 'string' || typeof children === 'number'
+    ? String(children)
+    : '';
 
 const texts = (tree: Tree) =>
   tree.root.findAllByType(Text).map(node => flat(node.props.children));
