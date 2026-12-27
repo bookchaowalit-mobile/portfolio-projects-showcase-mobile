@@ -1,4 +1,8 @@
-import {PROJECT_CATEGORIES, projectHost} from '../src/lib/catalog';
+import {
+  PROJECT_CATEGORIES,
+  projectHost,
+  relatedProjects,
+} from '../src/lib/catalog';
 import {
   categoryCounts,
   flatten,
@@ -112,5 +116,30 @@ describe('pass 3 edge cases', () => {
       },
     ];
     expect(searchShowcase(thai, 'ปฏิ')).toHaveLength(1);
+  });
+});
+
+describe('relatedProjects', () => {
+  it('leaves out the current app and a category it leaves empty', () => {
+    const related = relatedProjects('link-analytics', catalog);
+    expect(related.map(c => c.id)).toEqual(['dev-tools']);
+    expect(related[0].projects).toHaveLength(3);
+  });
+
+  it('keeps the other apps of the same category, and the catalog as it was', () => {
+    const related = relatedProjects('regex', catalog);
+    expect(related.map(c => c.projects.map(p => p.slug))).toEqual([
+      ['url-shortener', 'url-encoder'],
+      ['link-analytics'],
+    ]);
+    expect(catalog[0].projects).toHaveLength(3);
+  });
+
+  it('uses the shipped catalog when none is given', () => {
+    const slugs = relatedProjects('pomodoro-timer').flatMap(c =>
+      c.projects.map(p => p.slug),
+    );
+    expect(slugs).not.toContain('pomodoro-timer');
+    expect(slugs).toContain('linktree');
   });
 });
