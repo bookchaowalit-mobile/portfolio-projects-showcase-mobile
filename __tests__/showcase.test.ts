@@ -1,4 +1,8 @@
-import {PROJECT_CATEGORIES, projectHost} from '../src/lib/catalog';
+import {
+  PROJECT_CATEGORIES,
+  projectHost,
+  relatedProjects,
+} from '../src/lib/catalog';
 import {
   categoryCounts,
   flatten,
@@ -19,7 +23,9 @@ const catalog = [
   {
     id: 'webmaster',
     label: 'Webmaster',
-    projects: [{name: 'Link Analytics', url: 'https://l.test', slug: 'link-analytics'}],
+    projects: [
+      {name: 'Link Analytics', url: 'https://l.test', slug: 'link-analytics'},
+    ],
   },
 ];
 const items = flatten(catalog);
@@ -76,7 +82,9 @@ describe('helpers', () => {
   });
 
   it('projectHost extracts the host', () => {
-    expect(projectHost('https://bookchaowalit.com/x')).toBe('bookchaowalit.com');
+    expect(projectHost('https://bookchaowalit.com/x')).toBe(
+      'bookchaowalit.com',
+    );
     expect(projectHost('nope')).toBe('nope');
   });
 });
@@ -90,10 +98,48 @@ describe('pass 3 edge cases', () => {
   it('folds accents and full-width letters', () => {
     const accented = searchShowcase(all, 'Cálendar').map(i => i.slug);
     expect(accented).toContain('calendar-app');
-    expect(searchShowcase(all, '\uFF43\uFF41\uFF4C\uFF45\uFF4E\uFF44\uFF41\uFF52').map(i => i.slug)).toContain('calendar-app');
+    expect(
+      searchShowcase(
+        all,
+        '\uFF43\uFF41\uFF4C\uFF45\uFF4E\uFF44\uFF41\uFF52',
+      ).map(i => i.slug),
+    ).toContain('calendar-app');
   });
   it('matches non-Latin names when the catalog has them', () => {
-    const thai = [{name: 'ปฏิทิน', slug: 'th-cal', url: 'https://example.com', categoryId: 'x', category: 'X'}];
+    const thai = [
+      {
+        name: 'ปฏิทิน',
+        slug: 'th-cal',
+        url: 'https://example.com',
+        categoryId: 'x',
+        category: 'X',
+      },
+    ];
     expect(searchShowcase(thai, 'ปฏิ')).toHaveLength(1);
+  });
+});
+
+describe('relatedProjects', () => {
+  it('leaves out the current app and a category it leaves empty', () => {
+    const related = relatedProjects('link-analytics', catalog);
+    expect(related.map(c => c.id)).toEqual(['dev-tools']);
+    expect(related[0].projects).toHaveLength(3);
+  });
+
+  it('keeps the other apps of the same category, and the catalog as it was', () => {
+    const related = relatedProjects('regex', catalog);
+    expect(related.map(c => c.projects.map(p => p.slug))).toEqual([
+      ['url-shortener', 'url-encoder'],
+      ['link-analytics'],
+    ]);
+    expect(catalog[0].projects).toHaveLength(3);
+  });
+
+  it('uses the shipped catalog when none is given', () => {
+    const slugs = relatedProjects('pomodoro-timer').flatMap(c =>
+      c.projects.map(p => p.slug),
+    );
+    expect(slugs).not.toContain('pomodoro-timer');
+    expect(slugs).toContain('linktree');
   });
 });

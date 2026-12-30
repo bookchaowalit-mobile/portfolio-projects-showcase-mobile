@@ -33,11 +33,14 @@ export function decodeEnvelope(
   raw: string | null,
   version = STORAGE_VERSION,
 ): unknown {
-  if (raw == null) {return undefined;}
+  if (raw == null) {
+    return undefined;
+  }
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (isRecord(parsed) && parsed.v === version && 'data' in parsed)
-      {return parsed.data;}
+    if (isRecord(parsed) && parsed.v === version && 'data' in parsed) {
+      return parsed.data;
+    }
   } catch {
     // corrupt JSON: fall through to "nothing stored"
   }
@@ -53,7 +56,9 @@ export function listCodec<T>(
     encode: items => encodeEnvelope(items.slice(0, maxItems)),
     decode: raw => {
       const data = decodeEnvelope(raw);
-      if (!Array.isArray(data)) {return undefined;}
+      if (!Array.isArray(data)) {
+        return undefined;
+      }
       return data.filter(isItem).slice(0, maxItems);
     },
   };

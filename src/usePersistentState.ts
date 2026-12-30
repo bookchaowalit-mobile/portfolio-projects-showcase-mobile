@@ -28,9 +28,13 @@ export function usePersistentState<T>(
     let cancelled = false;
     AsyncStorage.getItem(key)
       .then(raw => {
-        if (cancelled) {return;}
+        if (cancelled) {
+          return;
+        }
         const stored = codec.decode(raw);
-        if (!touched.current && stored !== undefined) {setValue(stored);}
+        if (!touched.current && stored !== undefined) {
+          setValue(stored);
+        }
         setHydrated(true);
       })
       .catch(() => undefined);
@@ -41,7 +45,9 @@ export function usePersistentState<T>(
   }, [key, codec]);
 
   useEffect(() => {
-    if (!hydrated) {return;}
+    if (!hydrated) {
+      return;
+    }
     AsyncStorage.setItem(key, codec.encode(value)).catch(() => undefined);
   }, [hydrated, key, codec, value]);
 
